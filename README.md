@@ -4,9 +4,9 @@ Visualización geoespacial de los viajes registrados por el sistema MiBici duran
 
 ## Descripción
 
-El proyecto transforma los registros abiertos de MiBici en una simulación cartográfica interactiva. Cada viaje se representa como una bicicleta formada por cuatro chevrones, orientada según la dirección instantánea del recorrido y coloreada de acuerdo con el género registrado.
+El proyecto transforma los registros abiertos de MiBici en una simulación cartográfica interactiva. Cada viaje se representa como una bicicleta orientada según la dirección instantánea del recorrido.
 
-La interfaz carga un día completo y reproduce sus 24 horas sobre una línea de tiempo continua. El panel de control flota sobre el mapa, puede ocultarse y concentra la selección de fecha, velocidad, zoom y filtros demográficos.
+La interfaz carga un día completo y reproduce sus 24 horas sobre una línea de tiempo continua. El panel de control flota sobre el mapa, puede ocultarse y concentra la selección de fecha y velocidad.
 
 ## Funcionalidades
 
@@ -15,8 +15,6 @@ La interfaz carga un día completo y reproduce sus 24 horas sobre una línea de 
 - Velocidades de simulación de `1×`, `60×`, `300×` y `1800×`.
 - Navegación del mapa mediante desplazamiento y zoom entre los niveles 12 y 19.
 - Representación direccional de bicicletas sin dibujar líneas de ruta.
-- Codificación por género: mujer, hombre y registro sin dato.
-- Filtros por género y rango de año de nacimiento.
 - Panel de controles flotante, adaptable y plegable.
 - Carga bajo demanda de los archivos horarios correspondientes al día seleccionado.
 
@@ -33,6 +31,10 @@ La interfaz carga un día completo y reproduce sus 24 horas sobre una línea de 
 | Archivos horarios procesados | 619 |
 
 Los viajes sin coordenadas se conservan en el resumen estadístico, pero no forman parte de la animación.
+
+## Datos publicados
+
+Cada fila horaria contiene únicamente el inicio relativo al comienzo de la hora, la duración, las estaciones de origen y destino y una referencia a la geometría. El mapa no distribuye el identificador original de viaje, el identificador de usuario, el género ni el año de nacimiento. Los registros siguen siendo de viajes individuales; esta reducción de campos no equivale a anonimizar los itinerarios.
 
 ## Metodología de las trayectorias
 
@@ -53,9 +55,9 @@ La posición de cada bicicleta se obtiene interpolando su avance sobre esa geome
 
 ```text
 src/
-├── App.jsx                  Estado, carga diaria, filtros y reloj de animación
+├── App.jsx                  Estado, carga diaria y reloj de animación
 ├── components/
-│   └── Sidebar.jsx          Panel flotante y controles
+│   └── SimulationHud.jsx    Panel flotante y controles
 ├── data/
 │   └── manifest.js          Resumen, estaciones y disponibilidad mensual
 ├── map/

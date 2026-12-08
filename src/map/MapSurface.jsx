@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { Crosshair, Minus, Plus } from '@phosphor-icons/react'
-import { COLORS, MAX_ZOOM, MIN_ZOOM } from '../config.js'
+import { RIDER_COLOR, MAX_ZOOM, MIN_ZOOM } from '../config.js'
 import { pointAlong, project, TILE_SIZE, unproject } from './mercator.js'
 
 const CARTO_API_KEY = import.meta.env.VITE_CARTO_API_KEY?.trim()
@@ -248,7 +248,7 @@ const MapSurface = forwardRef(function MapSurface({
         time,
         view,
         scale,
-        COLORS[rider.trip.gender] ?? COLORS.NULL,
+        RIDER_COLOR,
       )
     }
 
@@ -257,7 +257,7 @@ const MapSurface = forwardRef(function MapSurface({
       context.translate(rider.x, rider.y)
       context.rotate(rider.point.angle)
       if (rider.trip.id === hoveredTripIdRef.current) context.scale(1.18, 1.18)
-      drawRiderArrow(context, COLORS[rider.trip.gender] ?? COLORS.NULL)
+      drawRiderArrow(context, RIDER_COLOR)
       context.restore()
     }
 
@@ -451,9 +451,6 @@ const MapSurface = forwardRef(function MapSurface({
   }
 
   const tooltipStation = (stationId) => stationById.get(stationId)?.name ?? `Estación ${stationId}`
-  const tooltipAge = (birthYear) => Number.isInteger(birthYear) && birthYear >= 1900 && birthYear <= 2026
-    ? `${2026 - birthYear} años`
-    : 'Sin dato'
   const tooltipLeft = riderDetails
     ? Math.max(Math.min(150, size.width / 2), Math.min(size.width - Math.min(150, size.width / 2), riderDetails.x))
     : 0
@@ -510,8 +507,7 @@ const MapSurface = forwardRef(function MapSurface({
       onPointerDown={(event) => event.stopPropagation()}
     >
       {riderDetails.pinned && <button type="button" aria-label="Cerrar detalles del viaje" onClick={clearRiderDetails}>×</button>}
-      <strong>Usuario {riderDetails.trip.user}</strong>
-      <span><b>Edad aprox.</b>{tooltipAge(riderDetails.trip.birth)}</span>
+      <strong>Viaje</strong>
       <span><b>Origen</b>{tooltipStation(riderDetails.trip.origin)}</span>
       <span><b>Destino</b>{tooltipStation(riderDetails.trip.destination)}</span>
     </div>}

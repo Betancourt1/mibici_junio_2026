@@ -3,12 +3,11 @@ import {
   CalendarBlank,
   CaretUp,
   Moon,
-  NavigationArrow,
   Pause,
   Play,
   Sun,
 } from '@phosphor-icons/react'
-import { COLORS, PLAYBACK_SECONDS } from '../config.js'
+import { PLAYBACK_SECONDS } from '../config.js'
 
 const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
 const SPEEDS = [1, 60, 300, 1800]
@@ -22,13 +21,6 @@ function formatClock(seconds) {
 function formatDate(date) {
   const [year, month, day] = date.split('-').map(Number)
   return `${String(day).padStart(2, '0')} ${MONTHS[month - 1]} ${year}`
-}
-
-function GenderLegend() {
-  return <div className="gender-legend" aria-label="Colores por género">
-    <span style={{ '--legend-color': COLORS.F }}><NavigationArrow weight="fill" aria-hidden="true" />Mujer</span>
-    <span style={{ '--legend-color': COLORS.M }}><NavigationArrow weight="fill" aria-hidden="true" />Hombre</span>
-  </div>
 }
 
 function SpeedControl({ speed, setSpeed }) {
@@ -65,16 +57,7 @@ function PlayButton({ playing, setPlaying, disabled, className = '' }) {
   </button>
 }
 
-function makePolyline(bins, max) {
-  if (!bins.length) return ''
-  return bins.map((count, index) => {
-    const x = bins.length === 1 ? 50 : index / (bins.length - 1) * 100
-    const y = 36 - count / max * 29
-    return `${x},${y}`
-  }).join(' ')
-}
-
-function DistributionChart({ bins, genderBins, currentTime, activeCount, onTimeChange, disabled }) {
+function DistributionChart({ bins, currentTime, activeCount, onTimeChange, disabled }) {
   const max = Math.max(1, ...bins)
   const barWidth = 100 / Math.max(1, bins.length)
   const currentBin = Math.min(bins.length - 1, Math.floor(currentTime / PLAYBACK_SECONDS * bins.length))
@@ -99,8 +82,6 @@ function DistributionChart({ bins, genderBins, currentTime, activeCount, onTimeC
             height={height}
           />
         })}
-        <polyline className="gender-series gender-series-women" points={makePolyline(genderBins.F, max)} />
-        <polyline className="gender-series gender-series-men" points={makePolyline(genderBins.M, max)} />
         <line className="distribution-time-marker" x1={currentX} x2={currentX} y1="1" y2="37" />
         <circle className="distribution-time-handle" cx={currentX} cy="36" r="1.25" />
       </svg>
@@ -136,7 +117,6 @@ export default function SimulationHud({
   setTheme,
   loading,
   bins,
-  genderBins,
   currentTime,
   activeCount,
   onTimeChange,
@@ -167,13 +147,10 @@ export default function SimulationHud({
       <SpeedControl speed={speed} setSpeed={setSpeed} />
     </section>
 
-    <div className="desktop-gender-legend"><GenderLegend /></div>
-
     <section className="desktop-timeline" aria-label="Hora y distribución de viajes activos">
       <strong>{formatClock(currentTime)}</strong>
       <DistributionChart
         bins={bins}
-        genderBins={genderBins}
         currentTime={currentTime}
         activeCount={activeCount}
         onTimeChange={onTimeChange}
@@ -211,13 +188,11 @@ export default function SimulationHud({
 
       <DistributionChart
         bins={bins}
-        genderBins={genderBins}
         currentTime={currentTime}
         activeCount={activeCount}
         onTimeChange={onTimeChange}
         disabled={loading}
       />
-      <GenderLegend />
     </section>
   </div>
 }

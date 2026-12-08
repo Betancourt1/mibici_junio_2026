@@ -13,16 +13,13 @@ const ACTIVITY_BIN_COUNT = PLAYBACK_SECONDS / ACTIVITY_BIN_SECONDS
 
 function unpackTrips(data) {
   const hourStart = data.hour * 3600
-  return data.trips.map((row) => prepareTrip({
-    id: row[0],
-    user: row[1],
-    gender: row[2],
-    birth: row[3],
-    start: hourStart + row[4],
-    duration: row[5],
-    origin: row[6],
-    destination: row[7],
-    route: data.routes[row[8]],
+  return data.trips.map(([start, duration, origin, destination, routeIndex], index) => prepareTrip({
+    id: `${data.hour}:${index}`,
+    start: hourStart + start,
+    duration,
+    origin,
+    destination,
+    route: data.routes[routeIndex],
   }))
 }
 
@@ -107,7 +104,7 @@ export default function App() {
 
     Promise.all(selectedDay.hours.map(async ({ hour }) => {
       const paddedHour = String(hour).padStart(2, '0')
-      const response = await fetch(`/data/hours/${selectedDate}-${paddedHour}.json`, { signal: controller.signal })
+      const response = await fetch(`/data/hours/${selectedDate}-${paddedHour}.json`, { signal: controller.signal, cache: 'no-store' })
       if (!response.ok) throw new Error(`No se pudo cargar el día (${response.status})`)
       return response.json()
     }))
@@ -132,14 +129,6 @@ export default function App() {
 
   const activityBins = useMemo(
     () => countActiveTripsByInterval(trips),
-    [trips],
-  )
-
-  const activityByGender = useMemo(
-    () => ({
-      F: countActiveTripsByInterval(trips.filter((trip) => trip.gender === 'F')),
-      M: countActiveTripsByInterval(trips.filter((trip) => trip.gender === 'M')),
-    }),
     [trips],
   )
 
@@ -212,7 +201,6 @@ export default function App() {
       setTheme={setTheme}
       loading={loading}
       bins={activityBins}
-      genderBins={activityByGender}
       currentTime={currentTime}
       activeCount={activeCount}
       onTimeChange={setCurrentTime}

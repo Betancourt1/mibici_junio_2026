@@ -7,7 +7,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "check:data": "node scripts/check-public-data.mjs",
+    "prebuild": "npm run check:data"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

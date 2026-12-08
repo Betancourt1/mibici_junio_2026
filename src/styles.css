@@ -238,42 +238,6 @@ select:focus-visible,
   font-weight: 800;
 }
 
-.desktop-gender-legend {
-  position: absolute;
-  bottom: 22px;
-  left: 42px;
-}
-
-.gender-legend {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  color: var(--text);
-  font-size: 12px;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 72%);
-}
-
-.gender-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.gender-legend span::before {
-  width: 13px;
-  border-top: 1px dashed var(--legend-color);
-  opacity: .58;
-  content: '';
-}
-
-.gender-legend svg {
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  transform: rotate(45deg);
-  color: var(--legend-color);
-}
-
 .desktop-timeline {
   position: absolute;
   right: 24px;
@@ -340,22 +304,6 @@ select:focus-visible,
 .distribution-bar-current {
   fill: var(--yellow);
   opacity: 1;
-}
-
-.gender-series {
-  fill: none;
-  stroke-width: 1.15;
-  vector-effect: non-scaling-stroke;
-}
-
-.gender-series-women {
-  stroke: #ff4d9d;
-  opacity: .5;
-}
-
-.gender-series-men {
-  stroke: #2bd6cc;
-  opacity: .48;
 }
 
 .distribution-time-marker {
@@ -626,7 +574,6 @@ select:focus-visible,
   }
 
   .desktop-transport,
-  .desktop-gender-legend,
   .desktop-timeline {
     display: none;
   }
@@ -723,16 +670,6 @@ select:focus-visible,
     height: 56px;
   }
 
-  .mobile-hud .gender-legend {
-    gap: 20px;
-    font-size: 11px;
-  }
-
-  .mobile-hud .gender-legend svg {
-    width: 17px;
-    height: 17px;
-  }
-
   .map-navigation {
     right: 16px;
     bottom: 205px;
@@ -782,10 +719,6 @@ select:focus-visible,
 
   .mobile-hud .timeline-plot svg {
     height: 40px;
-  }
-
-  .mobile-hud .gender-legend {
-    display: none;
   }
 
   .map-navigation {
